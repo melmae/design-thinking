@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Bank from '../components/Bank';
+import { getActivities, toBankItem } from '../lib/content';
+
+const items = (await getActivities()).map(toBankItem);
+---
+<Base title="The bank" description="Search and filter workshop activities by purpose, time, group size and format.">
+  <div class="wrap page">
+    <Bank client:load items={items} />
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 32px; padding-bottom: 96px; max-width: 1320px; }
+
+  :global(.bank) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; }
+  :global(.filters) { flex: 1 1 260px; max-width: 320px; display: flex; flex-direction: column; }
+  :global(.search) {
+    display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; margin-bottom: 12px;
+    border: var(--border); border-radius: var(--radius); background: var(--card); color: var(--muted);
+  }
+  :global(.search:focus-within) { outline: 3px solid var(--purple-dark); outline-offset: 2px; }
+  :global(.search input) { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
+  :global(.fgroup) { border-bottom: 1px solid var(--line); }
+  :global(.fgroup-head) {
+    width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; color: var(--ink); text-align: left;
+  }
+  :global(.fgroup-label) { color: var(--ink); letter-spacing: 0.06em; }
+  :global(.fgroup-right) { display: flex; align-items: center; gap: 10px; }
+  :global(.fgroup-count) { font-size: 13px; font-weight: 600; color: var(--green-dark); }
+  :global(.fgroup-sign) { width: 20px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 16px; }
+  :global(.fgroup-options) { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 16px; }
+  :global(.more) { margin: 28px 0 4px; font-size: 14px; }
+  :global(.filters-toggle) { display: none; align-self: flex-start; }
+  @media (max-width: 760px) {
+    :global(.filters) { max-width: none; }
+    :global(.filters-toggle) { display: inline-flex; }
+    :global(.filters:not(.open) .filter-groups) { display: none; }
+    :global(.filter-groups) { margin-top: 12px; }
+  }
+
+  :global(.results) { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  :global(.results-head) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  :global(.results-head h1) { margin-right: 12px; font-size: 25px; }
+  :global(.active-chip) {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px;
+    border: var(--border); border-radius: var(--radius); background: var(--green-tint);
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
+  }
+  :global(.clear) { min-height: 36px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  :global(.empty) { border: 2px dashed var(--ink); border-radius: var(--radius); padding: 40px; }
+  :global(.rsection) { display: flex; flex-direction: column; gap: 16px; }
+  :global(.via-section) { margin-top: 12px; }
+  :global(.via-note) { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+  :global(.result) { display: flex; gap: 20px; align-items: flex-start; padding: 22px 24px; text-decoration: none; color: var(--ink); }
+  :global(.result:hover) { color: var(--ink); }
+  :global(.result.via) { border: var(--border); border-radius: var(--radius); background: var(--paper); }
+  :global(.result.via:hover) { background: var(--card); }
+  :global(.result .pixels) { margin-top: 4px; }
+  :global(.result-body) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  :global(.result-head) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  :global(.result-title) { font-family: var(--heading); font-weight: 700; font-size: 17px; }
+  :global(.via-tag) { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius); background: var(--purple); color: var(--ink); font-size: 13px; font-weight: 600; }
+  :global(.result-summary) { font-size: 15px; line-height: 1.45; color: var(--body); }
+  :global(.result-meta) { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--body); }
+  :global(.result-tags) { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

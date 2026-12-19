@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+
+const modes = [
+  { name: 'Empathize', line: 'Learn about the people you’re solving for, from them, not from assumptions.', bg: 'var(--orange)' },
+  { name: 'Define', line: 'Turn what you learned into a clear statement of the problem.', bg: 'var(--purple)' },
+  { name: 'Ideate', line: 'Come up with many possible solutions before judging any of them.', bg: 'var(--green)' },
+  { name: 'Prototype', line: 'Make quick, rough versions of the best ideas.', bg: 'var(--orange)' },
+  { name: 'Test', line: 'Put them in front of real people and learn what works.', bg: 'var(--purple)' },
+];
+const moments = [
+  'Kicking off a new product or feature',
+  'Planning a roadmap or a quarter',
+  'Getting product, engineering and leadership on the same page',
+  'When a team is stuck on a hard problem',
+  'Retrospectives and looking back on a launch',
+];
+---
+<Base title="What is design thinking?" description="What design thinking is, how it works, and where it fits in software development and beyond.">
+  <div class="wrap page">
+    <section class="intro">
+      <span class="label">About</span>
+      <h1>What is design thinking?</h1>
+      <p class="lede">Design thinking is a way of solving problems that starts with the people who have them. Instead of jumping to the first solution, a group takes time to understand the problem, comes up with many options, and tests rough versions before committing to one.</p>
+      <p>It came out of how designers work, but none of it needs design skills. It’s a set of habits any team can pick up: talk to people before deciding what they need, generate options before picking one, and try things cheaply before building them properly.</p>
+    </section>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <ol class="modes">
+        {modes.map((m, i) => (
+          <li class="card mode">
+            <span class="mode-head">
+              <span class="num" aria-hidden="true" style={`background:${m.bg}`}>{i + 1}</span>
+              <span class="mode-name">{m.name}</span>
+            </span>
+            <span class="mode-line">{m.line}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="note">It isn’t a straight line. Teams loop back whenever they learn something: a test sends them back to rethink the problem, or a conversation with a user sparks a new idea. This five-step model comes from the Stanford d.school.</p>
+    </section>
+
+    <section class="section split">
+      <div class="prose">
+        <h2>In software development</h2>
+        <p>Agile and design thinking answer different questions. Agile helps a team build the thing right. Design thinking helps it figure out the right thing to build.</p>
+        <p>In practice, it shows up before and alongside the build: understanding users before a spec gets written, getting product, engineering and leadership to agree on the problem, and exploring several approaches before the team commits to one. It’s cheapest when it happens early, when changing direction costs a conversation instead of a rewrite.</p>
+      </div>
+      <div class="card moments">
+        <span class="label">Where it shows up</span>
+        <ul>
+          {moments.map((m) => <li><span aria-hidden="true" class="dot"></span>{m}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <h2>Beyond software</h2>
+      <p>Nothing about design thinking is specific to tech. It fits any group trying to solve a problem for people: a school rethinking its schedule, a nonprofit improving how it welcomes new clients, a clinic redesigning its waiting room, or a team figuring out how it wants to work together.</p>
+    </section>
+
+    <section class="callout">
+      <div class="prose">
+        <h2>Where the activities come in</h2>
+        <p>Most design thinking happens in workshops: a group working through a structured activity together. This bank collects those activities, tagged by what they’re for, how long they take and what the room needs.</p>
+      </div>
+      <a href={url('/bank')} class="card press open">
+        Open the bank
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M3 11h15M12 4l7 7-7 7" /></svg>
+      </a>
+    </section>
+
+    <section class="section prose">
+      <h2>About this bank</h2>
+      <p>I’m a UX engineer who has run workshops like the ones in this bank to get myself and others to think outside the box. I strongly believe that pushing yourself to think differently is critical for growth, and that it should be fun! I created this bank so others can experience that same kind of joy of learning, growing, and having fun.</p>
+      <p>Many of these activities were created by other people and passed around the facilitation community. Where an activity has a known source, its page credits it.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 56px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 64px; }
+  .intro { display: flex; flex-direction: column; gap: 18px; max-width: 46em; }
+  h1 { font-size: clamp(32px, 4.5vw, 44px); letter-spacing: -0.02em; }
+  h2 { font-size: 25px; }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--body); }
+  .intro p:not(.lede), .prose p { color: var(--body); line-height: 1.65; }
+  .section { display: flex; flex-direction: column; gap: 22px; }
+  .prose { display: flex; flex-direction: column; gap: 14px; max-width: 46em; }
+  .modes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .mode { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .mode-head { display: flex; align-items: center; gap: 10px; }
+  .num { width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid var(--ink); font-family: var(--mono); font-weight: 700; font-size: 14px; }
+  .mode-name { font-family: var(--heading); font-weight: 700; font-size: 15px; }
+  .mode-line { font-size: 15px; line-height: 1.5; color: var(--body); }
+  .note { color: var(--muted); font-size: 15px; max-width: 46em; }
+  .split { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 40px; }
+  .split .prose { flex: 999 1 420px; }
+  .moments { flex: 1 1 300px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .moments ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .moments li { display: flex; gap: 12px; font-size: 16px; line-height: 1.45; }
+  .dot { flex: 0 0 auto; width: 10px; height: 10px; margin-top: 7px; background: var(--green); }
+  .callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 32px; background: var(--purple-tint); border: var(--border); border-radius: var(--radius); }
+  .callout .prose { flex: 1 1 420px; }
+  .callout .prose p { color: var(--ink); }
+  .open { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; background: var(--orange); font-family: var(--heading); font-weight: 700; font-size: 16px; text-decoration: none; color: var(--ink); }
+  .open:hover { color: var(--ink); }
+</style>

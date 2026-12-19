@@ -1,0 +1,28 @@
+---
+// A hard shadow whose bottom-right corner crumbles into pixels. Styles live in global.css.
+// <Breakaway offset={6} cells={7} cell={6} out={18}><a class="...">…</a></Breakaway>
+import { breakawayPixels, breakawayVars } from '../lib/site';
+
+interface Props {
+  /** Shadow offset in px. */
+  offset?: number;
+  /** Pixels per side of the crumbling corner. */
+  cells?: number;
+  /** Size of each pixel in px. */
+  cell?: number;
+  /** How far the pixel field pokes past the element, in px. */
+  out?: number;
+  seed?: string;
+  inline?: boolean;
+  class?: string;
+}
+const { offset = 4, cells = 9, cell = 4, seed = 'shadow', inline = false, class: className } = Astro.props;
+const out = Astro.props.out ?? Math.round((cells * cell) / 3);
+const vars = Object.entries(breakawayVars(offset, cells, cell, out)).map(([k, v]) => `${k}:${v}`).join(';');
+---
+<span class:list={['breakaway', { inline }, className]} style={vars}>
+  <span aria-hidden="true" class="bk-a"></span>
+  <span aria-hidden="true" class="bk-b"></span>
+  <span aria-hidden="true" class="bk-px">{breakawayPixels(seed, cells).map((on) => <span class={on ? 'on' : undefined} />)}</span>
+  <slot />
+</span>

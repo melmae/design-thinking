@@ -1,0 +1,140 @@
+---
+import { getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PixelIcon from '../../components/PixelIcon';
+import WaysView from '../../components/WaysView';
+import { getActivities, toBankItem, type Activity } from '../../lib/content';
+import { adaptationWhen } from '../../lib/taxonomy';
+import { url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getActivities()).map((activity) => ({ params: { slug: activity.id }, props: { activity } }));
+}
+
+const { activity } = Astro.props as { activity: Activity };
+const d = activity.data;
+const { ways } = toBankItem(activity);
+const { Content } = await render(activity);
+const related = await getEntries(d.related);
+---
+<Base title={d.title} description={d.summary} back>
+  <div class="wrap page">
+    <section class="title">
+      <PixelIcon purpose={d.purpose[0]} size={14} gap={3} />
+      <div class="title-text">
+        <h1>{d.title}</h1>
+        {d.aka.length > 0 && <p class="mono aka">Also called {d.aka.join(' · ')}</p>}
+        <p class="summary">{d.summary}</p>
+      </div>
+    </section>
+
+    <WaysView client:load ways={ways}>
+      <Fragment slot="why"><Content /></Fragment>
+      <Fragment slot="after">
+        {d.adaptations.length > 0 && (
+          <section class="after-section">
+            <h2>Adapting it</h2>
+            <div class="adapt">
+              {d.adaptations.map((a) => (
+                <div class="adapt-card">
+                  <span class="label">{adaptationWhen[a.when]}</span>
+                  <span>{a.notes}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+        {d.tips.length > 0 && (
+          <section class="after-section">
+            <h2>Facilitator tips</h2>
+            <ul class="tips">{d.tips.map((t) => <li><span aria-hidden="true" class="sq-o"></span>{t}</li>)}</ul>
+          </section>
+        )}
+        {(related.length > 0 || d.source) && (
+          <section class="after-section footer-section">
+            {related.length > 0 && (
+              <div class="related">
+                <h2 class="label">Related</h2>
+                <div class="related-list">
+                  {related.map((r) => <a href={url(`/activities/${r.id}`)} class="card press rel">{r.data.title} <span aria-hidden="true">→</span></a>)}
+                </div>
+              </div>
+            )}
+            {d.source && (
+              <p class="credit">Credit: {d.source.url ? <a href={d.source.url} rel="noopener">{d.source.name}</a> : d.source.name}</p>
+            )}
+          </section>
+        )}
+      </Fragment>
+    </WaysView>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 48px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px; }
+  .title { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .title-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(32px, 4.5vw, 44px); line-height: 1.02; letter-spacing: -0.02em; }
+  .aka { color: var(--muted); }
+  .summary { font-size: 20px; line-height: 1.5; color: var(--body); max-width: 36em; }
+
+  /* ways switcher (option A: the standard way is a big card; variations are grouped beside it) */
+  :global(.ways) { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px 28px; }
+  :global(.way) {
+    display: flex; border: var(--border); border-radius: var(--radius); background: var(--card); color: var(--ink);
+    font: inherit; text-align: left; cursor: pointer; transition: transform .06s, box-shadow .06s;
+  }
+  :global(.way[aria-pressed='true']) { background: var(--ink); color: var(--paper); }
+  :global(.way-standard) { flex: 0 1 340px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 22px; box-shadow: 4px 4px 0 var(--ink); }
+  :global(.way-standard[aria-pressed='true']) { box-shadow: none; transform: translate(4px, 4px); }
+  :global(.way-standard[aria-pressed='true'] .way-kicker) { color: var(--paper); }
+  :global(.way-name) { font-family: var(--heading); font-weight: 700; font-size: 18px; }
+  :global(.variations) { flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px; }
+  :global(.variation-list) { display: flex; flex-wrap: wrap; gap: 10px; }
+  :global(.way-variation) { align-items: baseline; gap: 10px; min-height: 44px; padding: 8px 14px; box-shadow: 2px 2px 0 var(--ink); }
+  :global(.way-variation[aria-pressed='true']) { box-shadow: none; transform: translate(2px, 2px); }
+  :global(.way-vname) { font-weight: 700; font-size: 15px; }
+  :global(.way:not([aria-pressed='true']):hover) { transform: translate(-1px, -1px); }
+
+  :global(.activity-cols) { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  :global(.activity-body) { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+  :global(.activity-body h2) { font-size: 22px; }
+  :global(.variation-banner) { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: var(--purple-tint); border: var(--border); border-radius: var(--radius); }
+  :global(.variation-banner .sq) { flex: 0 0 auto; width: 12px; height: 12px; margin-top: 6px; background: var(--purple); outline: 1.5px solid var(--ink); }
+  :global(.variation-banner p) { font-size: 16px; line-height: 1.5; }
+  :global(.linklike) { padding: 0; border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  :global(.outcome) { padding: 22px 24px; background: var(--green-tint); border: var(--border); border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; }
+  :global(.outcome .label) { color: var(--ink); }
+  :global(.outcome-text) { font-family: var(--heading); font-weight: 500; font-size: 17px; line-height: 1.35; }
+  :global(.prose-section) { display: flex; flex-direction: column; gap: 12px; }
+  :global(.prose-section p) { font-size: 17px; line-height: 1.65; color: var(--body); max-width: 40em; }
+  :global(.steps-section) { display: flex; flex-direction: column; gap: 16px; }
+  :global(.steps) { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  :global(.steps li) { display: flex; gap: 16px; align-items: flex-start; line-height: 1.55; }
+  :global(.steps li > span:last-child) { padding-top: 4px; }
+  :global(.step-n) { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-family: var(--mono); font-weight: 700; font-size: 14px; }
+
+  :global(.glance) { flex: 1 1 280px; max-width: 360px; }
+  :global(.glance-head) { padding: 16px 20px; border-bottom: var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  :global(.glance-title) { font-family: var(--heading); font-weight: 700; font-size: 14px; }
+  :global(.glance-key) { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  :global(.glance dl) { margin: 0; padding: 8px 20px 16px; }
+  :global(.glance-row) { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  :global(.glance-row:last-child) { border-bottom: 0; }
+  :global(.glance-row .label) { letter-spacing: 0.04em; font-weight: 400; }
+  :global(.glance dd) { margin: 0; display: flex; align-items: center; gap: 8px; text-align: right; font-size: 15px; font-weight: 600; }
+  :global(.changed-mark) { flex: 0 0 auto; display: inline-block; width: 8px; height: 8px; background: var(--purple); outline: 1px solid var(--ink); }
+
+  .after-section { display: flex; flex-direction: column; gap: 16px; }
+  .adapt { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .adapt-card { padding: 18px 20px; border: var(--border); border-radius: var(--radius); background: var(--card); display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; }
+  .tips { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .tips li { display: flex; gap: 14px; line-height: 1.55; }
+  .sq-o { flex: 0 0 auto; width: 10px; height: 10px; margin-top: 9px; background: var(--orange); }
+  .footer-section { padding-top: 24px; border-top: 2px solid var(--ink); gap: 20px; }
+  .related { display: flex; flex-direction: column; gap: 14px; }
+  .related-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rel { display: inline-flex; gap: 10px; padding: 12px 16px; box-shadow: 3px 3px 0 var(--ink); text-decoration: none; font-weight: 600; color: var(--ink); }
+  .credit { font-size: 14px; color: var(--muted); }
+  .credit a { color: var(--muted); }
+</style>

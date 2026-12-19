@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { SITE, url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Show a "Back to results" link next to the logo (activity pages). */
+  back?: boolean;
+  /** Hide the bottom footer (the bank keeps its own layout). */
+  footer?: boolean;
+}
+const { title, description = SITE.description, back = false, footer = true } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/logo.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&family=Archivo:wght@400..700&family=Martian+Mono:wght@400..700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <div class="left">
+          <a href={url('/')} class="logo">
+            <img src={url('/logo.svg')} alt="" width="26" height="26" class="mark" />
+            <span class="name">{SITE.name}</span>
+          </a>
+          {back && <a href={url('/bank')} class="back">← Back to results</a>}
+        </div>
+        <nav aria-label="Site">
+          <a href={url('/about')} aria-current={Astro.url.pathname.endsWith('/about') ? 'page' : undefined}>About</a>
+          <a href={url('/help')} aria-current={Astro.url.pathname.endsWith('/help') ? 'page' : undefined}>Help</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    {footer && (
+      <footer class="site-footer">
+        <div class="wrap bar">
+          <span>Made by {SITE.author}</span>
+          <span class="links"><a href={url('/about')}>About</a><a href={url('/help')}>Help</a></span>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>
+
+<style>
+  .site-header { border-bottom: 2px solid var(--ink); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+  .logo { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--ink); }
+  .mark { display: block; flex: none; }
+  .name { font-family: var(--heading); font-weight: 700; font-size: 16px; }
+  .back { font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 0; }
+  nav { display: flex; gap: 4px; }
+  nav a { font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px; color: var(--muted); }
+  nav a:hover, nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .site-footer { border-top: 2px solid var(--ink); font-size: 14px; color: var(--muted); }
+  .site-footer .bar { padding-top: 28px; padding-bottom: 28px; }
+  .site-footer .links { display: flex; gap: 20px; }
+  .site-footer a { color: var(--muted); }
+</style>

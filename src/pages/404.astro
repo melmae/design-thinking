@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Page not found">
+  <div class="wrap page">
+    <h1>That page isn’t here.</h1>
+    <p>It may have moved, or the link may be wrong.</p>
+    <a href={url('/bank')} class="card press go">Open the bank →</a>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  h1 { font-size: 36px; }
+  p { color: var(--body); font-size: 18px; }
+  .go { padding: 14px 20px; background: var(--orange); font-weight: 700; text-decoration: none; color: var(--ink); }
+  .go:hover { color: var(--ink); }
+</style>
