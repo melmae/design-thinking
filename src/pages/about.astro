@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
 
 const modes = [
-  { name: 'Empathize', line: 'Learn about the people you’re solving for, from them, not from assumptions.', bg: 'var(--orange)' },
+  { name: 'Empathize', line: 'Learn about the people you’re solving for so you’re not working from assumptions.', bg: 'var(--orange)' },
   { name: 'Define', line: 'Turn what you learned into a clear statement of the problem.', bg: 'var(--purple)' },
   { name: 'Ideate', line: 'Come up with many possible solutions before judging any of them.', bg: 'var(--green)' },
   { name: 'Prototype', line: 'Make quick, rough versions of the best ideas.', bg: 'var(--orange)' },
-  { name: 'Test', line: 'Put them in front of real people and learn what works.', bg: 'var(--purple)' },
+  { name: 'Test', line: 'Put the ideas in front of real people and learn what works.', bg: 'var(--purple)' },
 ];
 const moments = [
   'Kicking off a new product or feature',
@@ -45,7 +45,7 @@ const moments = [
     <section class="section split">
       <div class="prose">
         <h2>In software development</h2>
-        <p>Agile and design thinking answer different questions. Agile helps a team build the thing right. Design thinking helps it figure out the right thing to build.</p>
+        <p>Agile and design thinking answer different questions. Agile helps a team build the thing right. Design thinking helps it figure out the right thing to build. You don't need to choose one or the other, because they play different roles.</p>
         <p>In practice, it shows up before and alongside the build: understanding users before a spec gets written, getting product, engineering and leadership to agree on the problem, and exploring several approaches before the team commits to one. It’s cheapest when it happens early, when changing direction costs a conversation instead of a rewrite.</p>
       </div>
       <div class="card moments">
@@ -64,7 +64,7 @@ const moments = [
     <section class="callout">
       <div class="prose">
         <h2>Where the activities come in</h2>
-        <p>Most design thinking happens in workshops: a group working through a structured activity together. This bank collects those activities, tagged by what they’re for, how long they take and what the room needs.</p>
+        <p>Most design thinking happens in workshops where a group works through a structured activity together. This bank collects those activities, tagged by what they’re for, how long they take, and what the room needs.</p>
       </div>
       <a href={url('/bank')} class="card press open">
         Open the bank
@@ -74,8 +74,9 @@ const moments = [
 
     <section class="section prose">
       <h2>About this bank</h2>
-      <p>I’m a UX engineer who has run workshops like the ones in this bank to get myself and others to think outside the box. I strongly believe that pushing yourself to think differently is critical for growth, and that it should be fun! I created this bank so others can experience that same kind of joy of learning, growing, and having fun.</p>
-      <p>Many of these activities were created by other people and passed around the facilitation community. Where an activity has a known source, its page credits it.</p>
+      <p>I’m a UX engineer who has run workshops like the ones in this bank to get myself and others to think outside the box. I strongly believe that pushing yourself to think differently is critical for growth, and that it should be fun! I created this bank so others can experience that same joy of learning, growing, and having fun.</p>
+      <p>There are a lot of design thinking activities out there, and they’re scattered around the internet wherever their creators posted them. My goal is to put them in one place, so facilitators can find the ones that work for them.</p>
+      <p>Many of these activities were created by other people and passed around the facilitation community. Where an activity has a known source, its page credits it. Some of the variations and tips come from my own experience running these activities.</p>
     </section>
   </div>
 </Base>

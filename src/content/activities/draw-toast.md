@@ -16,14 +16,14 @@ facilitation: some
 prep: quick
 groupSize: { min: 3, max: 30 }
 duration: { min: 45, max: 75 }
-materials: [index-cards, markers, sticky-notes]
+materials: [paper, index-cards, markers, sticky-notes]
 
 steps: |
-  1. Give everyone a card and a marker. Ask them to draw how to make toast in 3 minutes, without words.
+  1. Give everyone a piece of paper and a marker. Ask them to draw how to make toast in 3 minutes, without using any words.
   2. Lay out all the drawings or hold them up. Ask the group what they notice: where drawings start and stop, how many steps, what's missing.
   3. Name the pattern: every drawing is a set of steps and links between them, and nobody drew the same system.
   4. Move to the real problem: "Draw how [your real process] happens", one step per card or sticky.
-  5. In groups of 3–5, combine all the cards into a single map without discussing it first.
+  5. In groups of 3–5, combine all the cards into a single map without talking.
   6. Each group walks through its map. Mark where groups disagree or something is missing.
 
 ways:

@@ -47,6 +47,7 @@ export const materials = opts({
   'index-cards': 'Index cards',
   'dot-stickers': 'Dot stickers',
   tape: 'Tape',
+  paper: 'Paper',
 });
 export const adaptationWhen = opts({
   'in-person': 'In person',

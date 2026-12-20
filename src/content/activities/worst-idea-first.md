@@ -63,6 +63,7 @@ adaptations:
 tips:
   - Model it first with an absurd example so people feel safe being bad.
   - Keep the flip step strict. A flip should keep what was interesting about the bad idea, not just say the opposite.
+  - This activity makes a good lead-in to more ideation. Once people are sharing bad ideas, the good ones tend to follow.
 related: [draw-toast]
 ---
 

@@ -19,8 +19,8 @@ duration: { min: 60, max: 90 }
 materials: [printed-template]
 
 steps: |
-  1. Hand out the template: headline, subhead, the problem, the solution, a quote from a leader, a quote from a customer, how to get started.
-  2. In pairs, write a one-page release dated on launch day (30–40 min).
+  1. Hand out a prepared press release template that includes a headline, a subhead, the problem, the solution, a quote from a leader, a quote from a customer, and how to get started.
+  2. In pairs, fill in the template to write a one-page release dated on launch day (30–40 min).
   3. Each pair reads theirs aloud. Everyone else notes what differs: the audience, the problem, the headline benefit.
   4. As a group, list the differences and decide which ones need answers before work continues.
 
@@ -62,6 +62,7 @@ adaptations:
 tips:
   - Date it on launch day and write it in past tense ("Today, we launched…"). Writing as if it already happened exposes vague claims fast.
   - Ban internal jargon. If a customer wouldn't say it, rewrite it.
+  - Focus on outcomes, not just features.
   - The differences between versions are the real output. Keep a running list as each one is read.
 source:
   name: Amazon's Working Backwards process
